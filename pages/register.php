@@ -45,30 +45,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href=
-"https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href=
-"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
-    <link rel="shortcut icon" href=
-"https://cdn-icons-png.flaticon.com/512/295/295128.png">
-    <script src=
-"https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/295/295128.png">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
     <title>Registration</title>
 </head>
 
 <body class="bg-light">
     <div class="container p-5 d-flex flex-column align-items-center">
         <?php if ($message): ?>
-            <div class="toast align-items-center text-white border-0" 
-          role="alert" aria-live="assertive" aria-atomic="true"
+            <div class="toast align-items-center text-white border-0"
+                role="alert" aria-live="assertive" aria-atomic="true"
                 style="background-color: <?php echo $toastClass; ?>;">
                 <div class="d-flex">
                     <div class="toast-body">
                         <?php echo $message; ?>
                     </div>
                     <button type="button" class="btn-close
-                    btn-close-white me-2 m-auto" 
-                          data-bs-dismiss="toast"
+                    btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"
                         aria-label="Close"></button>
                 </div>
             </div>
@@ -82,26 +78,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <h5 class="p-4" style="font-weight: 700;">Criar sua conta.</h5>
             </div>
             <div class="mb-2">
-                <label for="username"><i 
-                  class="fa fa-user"></i> Usuário</label>
+                <label for="username"><i
+                        class="fa fa-user"></i> Usuário</label>
                 <input type="text" name="username" id="username"
-                  class="form-control" required>
+                    class="form-control" required>
             </div>
             <div class="mb-2 mt-2">
-                <label for="email"><i 
-                  class="fa fa-envelope"></i> E-mail</label>
+                <label for="email"><i
+                        class="fa fa-envelope"></i> E-mail</label>
                 <input type="text" name="email" id="email"
-                  class="form-control" required>
+                    class="form-control" required>
             </div>
             <div class="mb-2 mt-2">
-                <label for="password"><i 
-                  class="fa fa-lock"></i> Senha</label>
+                <label for="password"><i
+                        class="fa fa-lock"></i> Senha</label>
                 <input type="password" name="password" id="password"
-                  class="form-control" required>
+                    class="form-control" required>
             </div>
             <div class="mb-2 mt-3">
-                <button type="submit" 
-                  class="btn btn-success
+                <button type="submit"
+                    class="btn btn-success
                 bg-success" style="font-weight: 600;"> Criar conta</button>
             </div>
             <div class="mb-2 mt-4">
@@ -113,8 +109,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
     <script>
         let toastElList = [].slice.call(document.querySelectorAll('.toast'))
-        let toastList = toastElList.map(function (toastEl) {
-            return new bootstrap.Toast(toastEl, { delay: 3000 });
+        let toastList = toastElList.map(function(toastEl) {
+            return new bootstrap.Toast(toastEl, {
+                delay: 3000
+            });
         });
         toastList.forEach(toast => toast.show());
     </script>
