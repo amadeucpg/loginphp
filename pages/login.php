@@ -18,8 +18,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->bind_result($db_password);
         $stmt->fetch();
 
-        if ($password === $db_password) {
-            $message = "Login successful";
+        if (MD5($password) === $db_password) {
+            $message = "Login com sucesso";
             $toastClass = "bg-success";
             // Start the session and redirect to the dashboard or home page
             session_start();
@@ -27,11 +27,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: dashboard.php");
             exit();
         } else {
-            $message = "Incorrect password";
+            $message = "Senha incorreta";
             $toastClass = "bg-danger";
         }
     } else {
-        $message = "Email not found";
+        $message = "Email não encontrado.";
         $toastClass = "bg-warning";
     }
 
@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <i class="fa fa-user-circle-o fa-3x mt-1 mb-2"
                     style="text-align: center; color: green;"></i>
                 <h5 class="text-center p-4"
-                    style="font-weight: 700;">Login Into Your Account</h5>
+                    style="font-weight: 700;">Entre em sua conta</h5>
             </div>
             <div class="col-mb-3">
                 <label for="email"><i
@@ -88,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
             <div class="col mb-3 mt-3">
                 <label for="password"><i
-                        class="fa fa-lock"></i> Password</label>
+                        class="fa fa-lock"></i> Senha</label>
                 <input type="text" name="password" id="password"
                     class="form-control" required>
             </div>
@@ -99,8 +99,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="col mb-2 mt-4">
                 <p class="text-center"
                     style="font-weight: 600; color: navy;"><a href="./register.php"
-                        style="text-decoration: none;">Create Account</a> OR <a href="./resetpassword.php"
-                        style="text-decoration: none;">Forgot Password</a></p>
+                        style="text-decoration: none;">Criar conta</a> OR <a href="./resetpassword.php"
+                        style="text-decoration: none;">Trocar de senha</a></p>
             </div>
         </form>
     </div>

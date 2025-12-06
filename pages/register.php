@@ -16,15 +16,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $checkEmailStmt->store_result();
 
     if ($checkEmailStmt->num_rows > 0) {
-        $message = "Email ID already exists";
+        $message = "Email ID já existe";
         $toastClass = "#007bff"; // Primary color
     } else {
         // Prepare and bind
         $stmt = $conn->prepare("INSERT INTO usuarios (username, email, password) VALUES (?, ?, ?)");
-        $stmt->bind_param("sss", $username, $email, $password);
+        $stmt->bind_param("sss", $username, $email, MD5($password));
 
         if ($stmt->execute()) {
-            $message = "Account created successfully";
+            $message = "Conta criada com sucesso";
             $toastClass = "#28a745"; // Success color
         } else {
             $message = "Error: " . $stmt->error;

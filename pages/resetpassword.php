@@ -12,10 +12,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($password === $confirmPassword) {
         // Prepare and execute
         $stmt = $conn->prepare("UPDATE usuarios SET password = ? WHERE email = ?");
-        $stmt->bind_param("ss", $password, $email);
+        $stmt->bind_param("ss", MD5($password), $email);
 
         if ($stmt->execute()) {
-            $message = "Password updated successfully";
+            $message = "Senha alterada com sucesso";
             $toastClass = "bg-success";
         } else {
             $message = "Error updating password";
@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $stmt->close();
     } else {
-        $message = "Passwords do not match";
+        $message = "Senhas não combinam";
         $toastClass = "bg-warning";
     }
 
@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <i class="fa fa-user-circle-o fa-3x mt-1 mb-2"
                     style="text-align: center; color: green;"></i>
                 <h5 class="text-center p-4" style="font-weight: 700;">
-                    Change Your Password</h5>
+                    Altere a sua senha</h5>
             </div>
             <div class="col-mb-3 position-relative">
                 <label for="email"><i class="fa fa-envelope"></i> Email</label>
@@ -83,13 +83,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
             <div class="col mb-3 mt-3">
                 <label for="password"><i class="fa fa-lock"></i>
-                    Password</label>
-                <input type="text" name="password"
+                    Senha</label>
+                <input type="password" name="password"
                     id="password" class="form-control" required>
             </div>
             <div class="col mb-3 mt-3">
                 <label for="confirm_password"><i
-                        class="fa fa-lock"></i> Confirm Password</label>
+                        class="fa fa-lock"></i> Confirme a senha</label>
                 <input type="text" name="confirm_password"
                     id="confirm_password"
                     class="form-control" required>
@@ -97,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="col mb-3 mt-3">
                 <button type="submit" class="btn bg-dark"
                     style="font-weight: 600; color:white;">
-                    Reset Password</button>
+                    Reset senha</button>
             </div>
             <div class="col mb-2 mt-4">
                 <p class="text-center" style="font-weight: 600;
